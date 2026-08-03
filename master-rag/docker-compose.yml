@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: master-rag-postgres
+    environment:
+      POSTGRES_DB: masterrag
+      POSTGRES_USER: masterrag
+      POSTGRES_PASSWORD: masterrag
+    ports:
+      - "5433:5432"
+    volumes:
+      - master-rag-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U masterrag -d masterrag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  master-rag-pgdata:

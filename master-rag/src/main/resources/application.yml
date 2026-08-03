@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: master-rag
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/masterrag
+    username: masterrag
+    password: masterrag
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3.1:8b
+      embedding:
+        model: nomic-embed-text
+
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768
+        initialize-schema: true
